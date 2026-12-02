@@ -1,1 +1,1 @@
-security-study/CRISC/
+security-study/SC-300/

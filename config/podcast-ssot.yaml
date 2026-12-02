@@ -1,34 +1,33 @@
 # Podcast Metadata Single Source of Truth (SSOT)
-# Last updated: 2026-12-03T07:59:12+09:00
+# Last updated: 2026-12-03T08:17:16+09:00
 
 version: "1.0"
-updated_at: "2026-12-03T07:59:12+09:00"
+updated_at: "2026-12-03T08:17:16+09:00"
 
 study_podcast:
   program_name: "30日間で学ぶ資格勉強"
   spotify_show_url: "https://open.spotify.com/show/3433QOS89EV5rgkbeV4HWj"
   program_description: "本ポッドキャストは、自分用の資格勉強を目的として、AIが毎日自動生成する解説を配信しています。"
-  theme_name: "CRISC"
-  theme_path: "security-study/CRISC/"
-  spotify_season: 19
+  theme_name: "SC-300"
+  theme_path: "security-study/SC-300/"
+  spotify_season: 20
   progress:
-    material_day: 13
-    note_day: 30
-    last_note_id: "n09a959a6cf44"
-    spotify_day: 29
+    material_day: 0
+    note_day: 0
+    spotify_day: 0
   provenance:
-    material_day: "実測 (origin/main に Day13_study.md あり, commit 4b7d622)"
-    note_day: "実測"
-    spotify_day: "実測 (Day13 は 2026-11-16 に公開済み)"
-    spotify_season: "手順正本 my-life domains/habits/daily-podcast-runbook.md §4 の規則"
+    material_day: "初期値リセット (シリーズ切替: 2026-12-03 ユーザー決定、2026-12-04 から SC-300 Day1 開始。前シリーズ CRISC は 2026-12-03 に Day30 で完結、SC-300 Day1_study.md 未生成のため 0)"
+    note_day: "初期値リセット (シリーズ切替: 2026-12-03 ユーザー決定、2026-12-04 から SC-300 Day1 開始。note 未投稿のため 0)"
+    spotify_day: "初期値リセット (シリーズ切替: 2026-12-03 ユーザー決定、2026-12-04 から SC-300 Day1 開始。Spotify 未配信のため 0)"
+    spotify_season: "CRISC (season 19) の次の通し番号 (シリーズ切替: 2026-12-03 ユーザー決定。手順正本 my-life domains/habits/daily-podcast-runbook.md §4 の規則)"
   notes:
-    - "security-study/current_day.txt は教材生成側の先行カウンタであり配信 Day ではないこと（2026-11-15 時点で値は 13 だが配信完了は Day12）。"
+    - "security-study/current_day.txt は教材生成側の先行カウンタであり配信 Day ではないこと（2026-12-03 の SC-300 切替により値は 1 にリセット済みだが、Day1 の教材生成・配信開始は 2026-12-04 からであり progress はすべて 0）。"
   rules:
     spotify_episode_derivation: "エピソード番号 = Day N"
-    spotify_title_format: "<シリーズ名> Day<N>" # 例: CRISC Day11
+    spotify_title_format: "<シリーズ名> Day<N>" # 例: SC-300 Day1
     spotify_summary_source: "音源タイトル（NotebookLM が付けたタイトル）をそのまま使う"
     note_title_format: "<シリーズ名> 30日間学習Day<N>"
-    note_tags: ["#CRISC"] # シリーズ名に応じたハッシュタグ
+    note_tags: ["#SC-300"] # シリーズ名に応じたハッシュタグ
     note_magazine_format: "<シリーズ名> 30日間学習"
     next_target_derivation: "学習系の対象 Day = Spotify 最新公開 Day + 1（note・NotebookLM と突き合わせ、最も遅れている工程に合わせる）"
   templates:
