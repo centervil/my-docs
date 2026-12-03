@@ -1,8 +1,8 @@
 # Podcast Metadata Single Source of Truth (SSOT)
-# Last updated: 2026-12-04T01:56:53+09:00
+# Last updated: 2026-12-04T02:20:25+09:00
 
 version: "1.0"
-updated_at: "2026-12-04T01:56:53+09:00"
+updated_at: "2026-12-04T02:20:25+09:00"
 
 study_podcast:
   program_name: "30日間で学ぶ資格勉強"
@@ -15,7 +15,7 @@ study_podcast:
     material_day: 1
     note_day: 1
     last_note_id: "nf813d6160e1f"
-    spotify_day: 0
+    spotify_day: 1
   provenance:
     material_day: "実測 (SC-300 Day1 教材生成済み、commit accb400)"
     note_day: "実測 (SC-300 Day1 note 公開済み nf813d6160e1f。親の study-note はタグ・マガジン適用失敗で exit 1 となったが記事自体は公開されたため、SSOT を実態に合わせて補正 2026-12-04)"
