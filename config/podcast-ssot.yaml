@@ -1,8 +1,8 @@
 # Podcast Metadata Single Source of Truth (SSOT)
-# Last updated: 2026-12-03T09:37:17+09:00
+# Last updated: 2026-12-04T00:02:43+09:00
 
 version: "1.0"
-updated_at: "2026-12-03T09:37:17+09:00"
+updated_at: "2026-12-04T00:02:43+09:00"
 
 study_podcast:
   program_name: "30日間で学ぶ資格勉強"
@@ -42,7 +42,8 @@ news_podcast:
   spotify_season: 1
   progress:
     report_date: "2026-12-02"
-    note_date: "2026-12-02"
+    note_date: "2026-12-03"
+    last_note_id: "n223b43dba290"
     spotify_date: "2026-12-02"
     spotify_last_episode: 575
   provenance:
