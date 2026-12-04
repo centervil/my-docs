@@ -1,8 +1,8 @@
 # Podcast Metadata Single Source of Truth (SSOT)
-# Last updated: 2026-12-04T03:09:57+09:00
+# Last updated: 2026-12-05T02:59:41+09:00
 
 version: "1.0"
-updated_at: "2026-12-04T03:09:57+09:00"
+updated_at: "2026-12-05T02:59:41+09:00"
 
 study_podcast:
   program_name: "30日間で学ぶ資格勉強"
@@ -12,14 +12,14 @@ study_podcast:
   theme_path: "security-study/SC-300/"
   spotify_season: 20
   progress:
-    material_day: 1
-    note_day: 1
-    last_note_id: "nf813d6160e1f"
+    material_day: 2
+    note_day: 2
+    last_note_id: "n81b17d0bedb4"
     spotify_day: 1
   provenance:
-    material_day: "実測 (SC-300 Day1 教材生成済み、commit accb400)"
-    note_day: "実測 (SC-300 Day1 note 公開済み nf813d6160e1f。親の study-note はタグ・マガジン適用失敗で exit 1 となったが記事自体は公開されたため、SSOT を実態に合わせて補正 2026-12-04)"
-    spotify_day: "初期値リセット (シリーズ切替: 2026-12-03 ユーザー決定、2026-12-04 から SC-300 Day1 開始。Spotify 未配信のため 0)"
+    material_day: "実測 (SC-300 Day1 教材生成済み、commit accb400; Day2 教材生成済み、commit 9310766)"
+    note_day: "実測 (SC-300 Day2 note 公開済み n81b17d0bedb4。親の study-note はマガジン適用失敗で exit 1 となったが記事自体は公開されたため、SSOT を実態に合わせて補正 2026-12-05)"
+    spotify_day: "実測 (SC-300 Day1 を 2026-12-04 に Spotify S20 E1 として配信済み)"
     spotify_season: "CRISC (season 19) の次の通し番号 (シリーズ切替: 2026-12-03 ユーザー決定。手順正本 my-life domains/habits/daily-podcast-runbook.md §4 の規則)"
   notes:
     - "security-study/current_day.txt は教材生成側の先行カウンタであり配信 Day ではないこと（2026-12-03 の SC-300 切替により値は 1 にリセット済みだが、Day1 の教材生成・配信開始は 2026-12-04 からであり progress はすべて 0）。"
@@ -42,9 +42,9 @@ news_podcast:
   program_description: "本ポッドキャストは、自分用のサイバーセキュリティ関連ニュースの情報収集を目的として、AIが毎日自動生成する解説を配信しています。世界中で起きたサイバー攻撃や脆弱性情報、セキュリティ動向をAIがまとめていますが、内容には事実と異なる部分や誤りが含まれる可能性があります。そのため、参考情報としてご利用ください。"
   spotify_season: 1
   progress:
-    report_date: "2026-12-03"
-    note_date: "2026-12-03"
-    last_note_id: "n223b43dba290"
+    report_date: "2026-12-04"
+    note_date: "2026-12-04"
+    last_note_id: "n9274f2ca3eee"
     spotify_date: "2026-12-03"
     spotify_last_episode: 576
   provenance:
