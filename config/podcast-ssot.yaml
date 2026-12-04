@@ -1,8 +1,8 @@
 # Podcast Metadata Single Source of Truth (SSOT)
-# Last updated: 2026-12-05T02:59:41+09:00
+# Last updated: 2026-12-05T04:02:50+09:00
 
 version: "1.0"
-updated_at: "2026-12-05T02:59:41+09:00"
+updated_at: "2026-12-05T04:02:50+09:00"
 
 study_podcast:
   program_name: "30日間で学ぶ資格勉強"
@@ -15,11 +15,11 @@ study_podcast:
     material_day: 2
     note_day: 2
     last_note_id: "n81b17d0bedb4"
-    spotify_day: 1
+    spotify_day: 2
   provenance:
     material_day: "実測 (SC-300 Day1 教材生成済み、commit accb400; Day2 教材生成済み、commit 9310766)"
     note_day: "実測 (SC-300 Day2 note 公開済み n81b17d0bedb4。親の study-note はマガジン適用失敗で exit 1 となったが記事自体は公開されたため、SSOT を実態に合わせて補正 2026-12-05)"
-    spotify_day: "実測 (SC-300 Day1 を 2026-12-04 に Spotify S20 E1 として配信済み)"
+    spotify_day: "実測 (SC-300 Day2 を 2026-12-05 に Spotify S20 E2 として配信済み、CLI 自己検証 Published)"
     spotify_season: "CRISC (season 19) の次の通し番号 (シリーズ切替: 2026-12-03 ユーザー決定。手順正本 my-life domains/habits/daily-podcast-runbook.md §4 の規則)"
   notes:
     - "security-study/current_day.txt は教材生成側の先行カウンタであり配信 Day ではないこと（2026-12-03 の SC-300 切替により値は 1 にリセット済みだが、Day1 の教材生成・配信開始は 2026-12-04 からであり progress はすべて 0）。"
@@ -45,13 +45,13 @@ news_podcast:
     report_date: "2026-12-04"
     note_date: "2026-12-04"
     last_note_id: "n9274f2ca3eee"
-    spotify_date: "2026-12-03"
-    spotify_last_episode: 576
+    spotify_date: "2026-12-04"
+    spotify_last_episode: 577
   provenance:
     report_date: "実測 (origin/main に cybersecurity_news_2026-11-17.md あり, 日次ルーチン 2026-11-18 実行で作成)"
     note_date: "実測"
-    spotify_date: "実測 (2026-12-03 分 E576 を 2026-12-04 03:1x JST に Spotify CLI で配信、Published 自己検証済み)"
-    spotify_last_episode: "実測 (2026-12-03 分がシーズン1 エピソード576 として 2026-12-04 に公開済み)"
+    spotify_date: "実測 (2026-12-04 分 E577 を 2026-12-05 03:45-03:47 JST に Spotify CLI で配信。upload.sh を3回実行してしまい4件の重複が発生したが、3件を下書きに戻して公開は1件のみに是正済み。残る3件の下書き削除は管理者権限が必要)"
+    spotify_last_episode: "実測 (2026-12-04 分がシーズン1 エピソード577 として 2026-12-05 に公開済み。公開中の1件は https://open.spotify.com/episode/24oRW7YdM0cK9CbfdPAhbt)"
   rules:
     spotify_episode_derivation: "前回 + 1（通算）"
     spotify_title_format: "<対象日>サイバーセキュリティニュース" # 対象日は「2026年11月13日」形式
