@@ -1,8 +1,8 @@
 # Podcast Metadata Single Source of Truth (SSOT)
-# Last updated: 2026-12-06T02:59:39+09:00
+# Last updated: 2026-12-06T03:50:13+09:00
 
 version: "1.0"
-updated_at: "2026-12-06T02:59:39+09:00"
+updated_at: "2026-12-06T03:50:13+09:00"
 
 study_podcast:
   program_name: "30日間で学ぶ資格勉強"
@@ -15,7 +15,7 @@ study_podcast:
     material_day: 3
     note_day: 3
     last_note_id: "n752fbdacedd8"
-    spotify_day: 2
+    spotify_day: 3
   provenance:
     material_day: "実測 (SC-300 Day2 教材生成済み、commit 9310766; Day3 教材生成済み、commit 82b5f87)"
     note_day: "実測 (SC-300 Day3 note 公開済み n752fbdacedd8。親の study-note はマガジン適用失敗で exit 1 となったが記事自体は公開されたため、SSOT を実態に合わせて補正 2026-12-06)"
@@ -45,8 +45,8 @@ news_podcast:
     report_date: "2026-12-05"
     note_date: "2026-12-05"
     last_note_id: "n9e24f4db0554"
-    spotify_date: "2026-12-04"
-    spotify_last_episode: 577
+    spotify_date: "2026-12-05"
+    spotify_last_episode: 578
   provenance:
     report_date: "実測 (origin/main に cybersecurity_news_2026-11-17.md あり, 日次ルーチン 2026-11-18 実行で作成)"
     note_date: "実測"
