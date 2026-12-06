@@ -2,7 +2,7 @@
 # Last updated: 2026-12-07T00:12:02+09:00
 
 version: "1.0"
-updated_at: "2026-12-07T03:17:00+09:00"
+updated_at: "2026-12-07T03:38:00+09:00"
 
 study_podcast:
   program_name: "30日間で学ぶ資格勉強"
@@ -15,11 +15,11 @@ study_podcast:
     material_day: 4
     note_day: 4
     last_note_id: "ne28a29a76e9b"
-    spotify_day: 3
+    spotify_day: 4
   provenance:
     material_day: "実測 (SC-300 Day2 教材生成済み、commit 9310766; Day3 教材生成済み、commit 82b5f87; Day4 教材生成済み、親パイプライン 2026-12-07 00:00 実行)"
-    note_day: "実測 (SC-300 Day4 note 公開済み ne28a29a76e9b。親の study-note はタグ #SC300 の再適用失敗で exit 1 となったが、記事自体は公開されマガジン「セキュリティ・ガバナンス」も適用済みのため、SSOT を実態に合わせて補正 2026-12-07。タイトル Day04→Day4 とタグは手直し中)"
-    spotify_day: "実測 (SC-300 Day2 を 2026-12-05 に Spotify S20 E2 として配信済み、CLI 自己検証 Published)"
+    note_day: "実測 (SC-300 Day4 note 公開済み ne28a29a76e9b。親の study-note はタグ #SC300 の再適用失敗で exit 1 となったが、記事自体は公開されマガジン「セキュリティ・ガバナンス」も適用済みのため、SSOT を実態に合わせて補正 2026-12-07。タイトル Day04→Day4 とタグは手直し済み)"
+    spotify_day: "実測 (SC-300 Day4 を 2026-12-07 に Spotify S20 E4 として配信済み、CLI 自己検証 Published。NotebookLM CLI 生成、再取得セッション使用)"
     spotify_season: "CRISC (season 19) の次の通し番号 (シリーズ切替: 2026-12-03 ユーザー決定。手順正本 my-life domains/habits/daily-podcast-runbook.md §4 の規則)"
   notes:
     - "security-study/current_day.txt は教材生成側の先行カウンタであり配信 Day ではないこと（2026-12-03 の SC-300 切替により値は 1 にリセット済みだが、Day1 の教材生成・配信開始は 2026-12-04 からであり progress はすべて 0）。"
@@ -45,13 +45,13 @@ news_podcast:
     report_date: "2026-12-06"
     note_date: "2026-12-06"
     last_note_id: "n9676a1f5a81d"
-    spotify_date: "2026-12-05"
-    spotify_last_episode: 578
+    spotify_date: "2026-12-06"
+    spotify_last_episode: 579
   provenance:
     report_date: "実測 (origin/main に cybersecurity_news_2026-11-17.md あり, 日次ルーチン 2026-11-18 実行で作成)"
     note_date: "実測"
-    spotify_date: "実測 (2026-12-04 分 E577 を 2026-12-05 03:45-03:47 JST に Spotify CLI で配信。upload.sh を3回実行してしまい4件の重複が発生したが、3件を下書きに戻して公開は1件のみに是正済み。残る3件の下書き削除は管理者権限が必要)"
-    spotify_last_episode: "実測 (2026-12-04 分がシーズン1 エピソード577 として 2026-12-05 に公開済み。公開中の1件は https://open.spotify.com/episode/24oRW7YdM0cK9CbfdPAhbt)"
+    spotify_date: "実測 (2026-12-06 分 E579 を 2026-12-07 に Spotify CLI で配信、自己検証 Published。NotebookLM CLI で対話生成、ソロ 171.6秒＋対話 1180.8秒の結合 1353.5秒。旧記録：2026-12-04 分 E577 は 2026-12-05 03:45-03:47 JST に配信、upload.sh 3回実行で4件重複したが3件を下書きに戻し公開1件に是正済み、公開中の1件は https://open.spotify.com/episode/24oRW7YdM0cK9CbfdPAhbt)"
+    spotify_last_episode: "実測 (2026-12-06 分がシーズン1 エピソード579 として 2026-12-07 に公開済み、CLI 自己検証 Published)"
   rules:
     spotify_episode_derivation: "前回 + 1（通算）"
     spotify_title_format: "<対象日>サイバーセキュリティニュース" # 対象日は「2026年11月13日」形式
