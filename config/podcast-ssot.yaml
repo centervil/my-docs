@@ -2,7 +2,7 @@
 # Last updated: 2026-12-06T03:50:13+09:00
 
 version: "1.0"
-updated_at: "2026-12-06T03:50:13+09:00"
+updated_at: "2026-12-06T13:10:25+09:00"
 
 study_podcast:
   program_name: "30日間で学ぶ資格勉強"
@@ -29,7 +29,7 @@ study_podcast:
     spotify_summary_source: "音源タイトル（NotebookLM が付けたタイトル）をそのまま使う"
     note_title_format: "<シリーズ名> 30日間学習Day<N>"
     note_tags: ["#SC300"] # note の仕様でハイフン付きタグは付けられないため #SC-300 → #SC300 に代用（2026-12-04 メイン判断）
-    note_magazine_format: "<シリーズ名> 30日間学習"
+    note_magazine_format: "セキュリティ・ガバナンス" # 2026-12-06 ユーザー決定でシリーズ別マガジンを廃止し分野別に集約（note の作成上限21本が根因）。現在のシリーズ SC-300 はセキュリティ・ガバナンスに所属。分野が変わるシリーズでは切替時にこの値を該当カテゴリへ変更すること（カテゴリ: セキュリティ・ガバナンス / ITIL・サービスマネジメント / 開発・品質・プロジェクト）
     next_target_derivation: "学習系の対象 Day = Spotify 最新公開 Day + 1（note・NotebookLM と突き合わせ、最も遅れている工程に合わせる）"
   templates:
     note_intro_boilerplate: "この記事の内容はPodCastとしても配信しています。（最新記事以外は過去の配信回をご参照ください）"
