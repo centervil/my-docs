@@ -2,7 +2,7 @@
 # Last updated: 2026-12-07T00:12:02+09:00
 
 version: "1.0"
-updated_at: "2026-12-07T00:12:02+09:00"
+updated_at: "2026-12-07T03:17:00+09:00"
 
 study_podcast:
   program_name: "30日間で学ぶ資格勉強"
@@ -12,13 +12,13 @@ study_podcast:
   theme_path: "security-study/SC-300/"
   spotify_season: 20
   progress:
-    material_day: 3
-    note_day: 3
-    last_note_id: "n752fbdacedd8"
+    material_day: 4
+    note_day: 4
+    last_note_id: "ne28a29a76e9b"
     spotify_day: 3
   provenance:
-    material_day: "実測 (SC-300 Day2 教材生成済み、commit 9310766; Day3 教材生成済み、commit 82b5f87)"
-    note_day: "実測 (SC-300 Day3 note 公開済み n752fbdacedd8。親の study-note はマガジン適用失敗で exit 1 となったが記事自体は公開されたため、SSOT を実態に合わせて補正 2026-12-06)"
+    material_day: "実測 (SC-300 Day2 教材生成済み、commit 9310766; Day3 教材生成済み、commit 82b5f87; Day4 教材生成済み、親パイプライン 2026-12-07 00:00 実行)"
+    note_day: "実測 (SC-300 Day4 note 公開済み ne28a29a76e9b。親の study-note はタグ #SC300 の再適用失敗で exit 1 となったが、記事自体は公開されマガジン「セキュリティ・ガバナンス」も適用済みのため、SSOT を実態に合わせて補正 2026-12-07。タイトル Day04→Day4 とタグは手直し中)"
     spotify_day: "実測 (SC-300 Day2 を 2026-12-05 に Spotify S20 E2 として配信済み、CLI 自己検証 Published)"
     spotify_season: "CRISC (season 19) の次の通し番号 (シリーズ切替: 2026-12-03 ユーザー決定。手順正本 my-life domains/habits/daily-podcast-runbook.md §4 の規則)"
   notes:
