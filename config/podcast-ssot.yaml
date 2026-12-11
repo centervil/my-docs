@@ -1,8 +1,8 @@
 # Podcast Metadata Single Source of Truth (SSOT)
-# Last updated: 2026-12-12T03:03:13+09:00
+# Last updated: 2026-12-12T03:24:23+09:00
 
 version: "1.0"
-updated_at: "2026-12-12T03:03:13+09:00"
+updated_at: "2026-12-12T03:24:23+09:00"
 
 study_podcast:
   program_name: "30日間で学ぶ資格勉強"
@@ -15,11 +15,11 @@ study_podcast:
     material_day: 6
     note_day: 9
     last_note_id: "nea56b4b757b6"
-    spotify_day: 8
+    spotify_day: 9
   provenance:
     material_day: "実測 (SC-300 Day2 教材生成済み、commit 9310766; Day3 教材生成済み、commit 82b5f87; Day4 教材生成済み、親パイプライン 2026-12-07 00:00 実行; Day5 教材は親の study-create が 429/504 で2回失敗後、手動再実行の3回目で生成成功 run 47887458218; Day6 教材は親パイプライン 2026-12-09 00:00 実行 run 48088113178 で生成成功。PR #42 によりモデル指定が vars.LLM_MODEL (gemini-3.5-flash-lite) に変わってから初の親実行で成功。Day7 教材も同実行で生成済み、current_day=8。Day8・Day9 教材は 2026-12-09 の段階4ブランチ検証で LiteLLM 経由で生成済み、current_day=10。2026-12-10 00:00 の親 study-create は LiteLLM 429（無料枠の日次20回を使い切り）で失敗し Day10 教材は未生成。枠リセット後の 17:05 JST に再実行し Day10 教材を生成成功（run 48501399842）。2026-12-11 00:00 の親 study-create は LiteLLM 経由で Gemini の 503（high demand）により失敗（lite 直指定のためフォールバック先が無く即失敗）。同日 03:00 の日次ルーチンが再実行し Day11 教材を生成成功（run 48610564966）、current_day=12)"
     note_day: "実測 (SC-300 Day8 note 公開済み nd712f1d9ac17。親の study-note は study-create の 503 失敗でスキップされたため、日次ルーチンスレッドが note CLI で作成。タグ #SC300 は CLI 初回で適用成功（3日連続）。タイトル Day08→Day8 はブラウザで手直しし、API で検証済み)"
-    spotify_day: "実測 (SC-300 Day8 を 2026-12-11 に Spotify S20 E8 として配信済み、CLI 自己検証 Published＋管理画面で確認。NotebookLM 対話 1213.6秒、20:14。CLI 生成は成功したがダウンロード捕捉に失敗（DOWNLOAD_FAILED、my-apps #260）したため、ブラウザでノートブックから回収。未公開の Untitled 下書き2件（12-09 の残骸）が残っている)"
+    spotify_day: "実測 (SC-300 Day9「セルフサービスパスワードリセット（SSPR）とパスワードレス認証」を 2026-12-12 に Spotify S20 E9 として配信済み、親パイプラインの study-audio ジョブで対話生成からアップロードまで自動実行)"
     spotify_season: "CRISC (season 19) の次の通し番号 (シリーズ切替: 2026-12-03 ユーザー決定。手順正本 my-life domains/habits/daily-podcast-runbook.md §4 の規則)"
   notes:
     - "security-study/current_day.txt は教材生成側の先行カウンタであり配信 Day ではないこと（2026-12-03 の SC-300 切替により値は 1 にリセット済みだが、Day1 の教材生成・配信開始は 2026-12-04 からであり progress はすべて 0）。"
