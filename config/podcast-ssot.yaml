@@ -1,8 +1,8 @@
 # Podcast Metadata Single Source of Truth (SSOT)
-# Last updated: 2026-12-12T03:24:23+09:00
+# Last updated: 2026-12-12T03:27:25+09:00
 
 version: "1.0"
-updated_at: "2026-12-12T03:24:23+09:00"
+updated_at: "2026-12-12T03:27:25+09:00"
 
 study_podcast:
   program_name: "30日間で学ぶ資格勉強"
@@ -45,13 +45,19 @@ news_podcast:
     report_date: "2026-12-11"
     note_date: "2026-12-11"
     last_note_id: "necd22062dbef"
-    spotify_date: "2026-12-10"
-    spotify_last_episode: 583
+    spotify_date: "2026-12-11"
+    spotify_last_episode: 584
+    last_audio_status: "success"
+    tts_requests_count: 8
+    script_inspection_result: "pass"
   provenance:
     report_date: "実測 (origin/main に cybersecurity_news_2026-11-17.md あり, 日次ルーチン 2026-11-18 実行で作成)"
     note_date: "実測"
     spotify_date: "実測 (2026-12-10 分 E583 を 2026-12-11 に Spotify CLI で配信、自己検証 Published＋管理画面で確認。ソロ 140.1秒＋対話 1045.6秒の結合 1186.7秒。対話は CLI 生成成功もダウンロード捕捉失敗（my-apps #260）のためブラウザで回収、CLI short で 17:26（#255 の傾向継続）。旧記録：2026-12-09 分 E582 を 2026-12-10 に Spotify CLI で配信、自己検証 Published＋管理画面で確認。ソロ 148.4秒＋対話 366.5秒の結合 515.9秒。対話はブラウザ経路の「短め」で 6:06（CLI の short は 14〜19分と長い）。旧記録：2026-12-08 分 E581 を 2026-12-09 に Spotify CLI で配信、自己検証 Published＋管理画面で確認。ソロ 160.3秒＋対話 849.5秒の結合 1010.8秒。旧記録：2026-12-07 分 E580 を 2026-12-08 に Spotify CLI で配信、自己検証 Published。NotebookLM CLI で対話生成、ソロ 161.9秒＋対話 1061.3秒の結合 1224.2秒。旧記録：2026-12-04 分 E577 は 2026-12-05 03:45-03:47 JST に配信、upload.sh 3回実行で4件重複したが3件を下書きに戻し公開1件に是正済み、公開中の1件は https://open.spotify.com/episode/24oRW7YdM0cK9CbfdPAhbt)"
     spotify_last_episode: "実測 (2026-12-10 分がシーズン1 エピソード583 として 2026-12-11 に公開済み、CLI 自己検証 Published＋管理画面で確認)"
+    last_audio_status: "success"
+    tts_requests_count: 8
+    script_inspection_result: "pass"
   rules:
     spotify_episode_derivation: "前回 + 1（通算）"
     spotify_title_format: "<対象日>サイバーセキュリティニュース" # 対象日は「2026年11月13日」形式
