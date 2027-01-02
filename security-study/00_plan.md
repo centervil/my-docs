@@ -1,256 +1,276 @@
-# SC-300 (Microsoft Identity and Access Administrator) 30日間学習計画
-## ～AWS・ガバナンスの実務知見を Microsoft Entra ID に接続し、ゼロトラスト時代の ID＆アクセス基盤を極める30日間プログラム～
+# AZ-700 (Microsoft Azure Network Engineer Associate) 30日間学習計画
+## ～AWS実務経験者がEntra IDの次に押さえる、Azureネットワーク設計・実装の最短ルート～
 
-本計画は、Microsoft が認定する専門資格「SC-300（Microsoft ID およびアクセス管理者 / Microsoft Identity and Access Administrator）」の出題範囲（Skills measured）を30日間で体系的に習得するプログラムです。
-AWS 環境の設計・運用や IT ガバナンス・リスク管理を主戦場とするインフラ／セキュリティエンジニアが、未習得であった Microsoft Entra ID（旧 Azure AD）の設計・運用を基礎から実務レベルへ引き上げることを目的としています。既存の ID ガバナンス（職務分掌、ライフサイクル統制、アクセスレビュー）やリスクベース認証・フェデレーションの知見を土台に、Entra ID 特有のテナントモデル、条件付きアクセス、ワークロード ID、Entra ID Governance の設計判断力を確立します。
+本学習計画は、AWSでのインフラ・セキュリティ実務経験を持ち、SC-300を通じてMicrosoft Entra ID（旧Azure AD）の認証・認可基盤を習得した直後のエンジニアを対象としています。Azureネットワーク特有の概念（VNet、UDR、Private Link、Virtual WANなど）をAWSのVPCやTransit Gateway等と対比しながら体系的に理解し、AZ-700（Designing and Implementing Microsoft Azure Networking Solutions）合格レベルの実践力を30日間で身につけることを目的としています。
 
 <course_context>
-SC-300 の学習カリキュラムは、Microsoft 公式シラバス（Skills measured）に基づき、以下の4つの主要ドメインで構成されています（本プログラムでは出題比重に合わせて30日間に配分し、終盤で横断演習・総復習を行います）。
+### 公式出題範囲（Skills measured）と比重・Day配分
 
-1. ユーザー ID の実装と管理 (Implement and manage user identities: 20–25% / Day1–7):
-   Microsoft Entra ID のテナント構造、ユーザー・グループ（動的グループ、管理単位 AU）・ライセンス・RBAC ロールの管理、デバイス ID（Entra Joined / Hybrid Joined / Registered）、外部 ID（Entra External ID、B2B コラボレーション、B2B 直接接続、クロステナントアクセス）、およびハイブリッド ID（Entra Connect Sync / Entra Cloud Sync、PHS / PTA / フェデレーション）の実装と運用。AWS IAM / IAM Identity Center の概念との構造的な違い（ディレクトリ中心のシングルテナント境界とリソース階層）を意識して整理します。
-2. 認証とアクセス管理の実装 (Implement authentication and access management: 25–30% / Day8–16):
-   認証方法ポリシー、Microsoft Authenticator、パスワード保護（スマートロックアウト、禁止パスワード）、一時アクセスパス（TAP）、セルフサービスパスワードリセット（SSPR）、パスワードレス認証（FIDO2、Windows Hello for Business、証明書ベース認証 CBA）、多要素認証（MFA）と認証強度、条件付きアクセス（Conditional Access：割り当て・アクセス制御・セッション制御・継続的アクセス評価 CAE・What If ツール）、および Microsoft Entra ID Protection によるリスクベース認証。既存の「リスクベース認証・ゼロトラスト統制」の原則を、シグナルとポリシー評価エンジンの実装に落とし込みます。
-3. ワークロード ID の計画と実装 (Plan and implement workload identities: 20–25% / Day17–22):
-   アプリケーション登録とエンタープライズアプリケーション（アプリオブジェクトとサービスプリンシパルの関係）、SAML 2.0 / OIDC / OAuth 2.0 による SSO、SCIM 自動プロビジョニング、Microsoft Entra アプリケーションプロキシ、API アクセス許可とユーザー／管理者同意ワークフロー、マネージド ID（システム割り当て／ユーザー割り当て）、シークレット／証明書管理、ワークロード ID フェデレーション（OIDC 連携）。AWS IAM ロールや OIDC フェデレーションの知識と対比しながら、非人間 ID（NHI）の最小権限と秘密情報レス運用を習得します。
-4. ID ガバナンスの計画と実装 (Plan and automate identity governance: 20–25% / Day23–28):
-   特権 ID 管理（Microsoft Entra PIM：対象 Eligible 割り当て、JIT アクティブ化、承認・正当性、Azure リソースおよびグループへの PIM）、アクセスレビュー（ゲスト・グループ・アプリ・特権ロールの定期棚卸し）、エンタイトルメント管理（カタログ、アクセスパッケージ、利用条件 Terms of Use、接続された組織）、ライフサイクルワークフロー（JML: Joiner-Mover-Leaver 自動化）、および監査ログ・サインインログの Microsoft Sentinel / Log Analytics 連携と KQL 分析。既存の ID ガバナンス・監査統制のフレームワークを Entra 固有の自動化機能へマッピングします。
+Microsoft Learnの公式試験ガイドに基づく5つの出題領域と比重、および30日間のDay配分は以下の通りです。
+
+1. **コアネットワークインフラストラクチャの設計と実装（Design and implement core networking infrastructure）：25〜30%**
+   - 要約：IPアドレス設計（パブリック/プライベート）、Azure DNS・Private DNS・DNSフォワーダーによる名前解決、VNetピアリングとトラフィックルーティング（UDR、BGP、サービスエンドポイント等）。
+   - 配分：**Day 1〜7（7日間）**
+
+2. **接続サービスの設計、実装、および管理（Design, implement, and manage connectivity services）：20〜25%**
+   - 要約：ハイブリッド接続アーキテクチャの選定、Azure VPN Gateway（S2S/P2S/Active-Active）、Azure ExpressRoute（Global Reach、FastPath、Direct）、Azure Virtual WAN（Virtual Hub、NVA統合）。
+   - 配分：**Day 8〜13（6日間）**
+
+3. **アプリケーション配信サービスの設計と実装（Design and implement application delivery services）：15〜20%**
+   - 要約：Azure Load Balancer（SKU/Public/Internal）とTraffic Manager、Azure Application Gateway（リスナー、WAF、TLS終端）、Azure Front Door（グローバルルーティング、キャッシュ、WAF、URLリライト）。
+   - 配分：**Day 14〜18（5日間）**
+
+4. **Azureサービスへのプライベートアクセスの設計と実装（Design and implement private access to Azure services）：10〜15%**
+   - 要約：Private Endpointの設計・DNS統合、VNetサービスエンドポイントの計画・構成、Azure Private Linkサービスの公開（プロバイダー/コンシューマー構成）。
+   - 配分：**Day 19〜22（4日間）**
+
+5. **Azureネットワークセキュリティサービスの設計と実装（Design and implement Azure network security services）：15〜20%**
+   - 要約：NSGとASGの設計・適用、Azure FirewallおよびFirewall Manager（ポリシー、Secured Virtual Hub）、Azure Bastion、Network Watcher等による監視・トラブルシューティング。
+   - 配分：**Day 23〜27（5日間）**
+
+6. **横断演習・総復習**
+   - 要約：5領域を横断する実践的なハブ＆スポーク／ゼロトラストネットワーク設計演習、模擬試験形式での弱点補強。
+   - 配分：**Day 28〜30（3日間）**
 </course_context>
 
 <day_plans>
 <day n="1">
-テーマ: Microsoft Entra ID の全体像と AWS IAM からの概念マッピング
+テーマ: Azure VNetの基礎とIPアドレス設計（AWS VPCとの対比）
 内容:
-- Microsoft Entra ファミリの位置づけと Entra ID（旧 Azure AD）の基本アーキテクチャ（テナント、ディレクトリ、カスタムドメイン、Azure サブスクリプションとの信頼関係）を理解する。
-- AWS IAM / AWS IAM Identity Center（アカウント単位の境界・ポリシー評価）と Microsoft Entra ID（テナント単位のディレクトリ・ライセンス・条件付きアクセス中心モデル）の構造差を対比する。
-- Entra ID のエディション・ライセンス体系（Free, P1, P2, Entra ID Governance, Entra Suite）と主要機能が要求するライセンス境界を整理する。
-- 思考タスク: AWS マルチアカウント環境で培った「アカウント分離とフェデレーション」の設計思想を、Entra ID の「単一テナント／マルチテナント＋管理単位（AU）」モデルに置き換える際の設計上のメリットと注意点をまとめる。
+- Azure Virtual Network（VNet）とサブネットの構造を学び、AWS VPC（CIDR、サブネット分割、予約済みIPアドレス数の違い）と対比する。
+- AzureのパブリックIPアドレス（Standard/Basic SKU、静的/動的、ゾーン冗長）とIPプレフィックスの仕様を整理する。
+- 思考タスク: AWSではパブリック/プライベートサブネットをルートテーブル（IGWの有無）で区別するが、Azure VNetのデフォルトのアウトバウンド接続とサブネット設計では何が異なるか言語化する。
 </day>
+
 <day n="2">
-テーマ: ユーザー・グループ・管理単位（AU）の設計と一括運用
+テーマ: VNetピアリングと仮想ネットワーク間の通信設計
 内容:
-- ユーザーライフサイクルの基本（メンバー vs ゲスト、作成・更新・論理削除・30日間の復元、一括操作 CSV / Microsoft Graph PowerShell）。
-- セキュリティグループと Microsoft 365 グループの違い、割り当て済みメンバーシップと動的メンバーシップ（動的クエリ構文と属性条件）の使い分け。
-- 管理単位（Administrative Units: AU）と制限付き管理の仕組みを用い、部署・拠点単位での委任管理境界を設計する手法を学ぶ。
-- 思考タスク: 従業員 5,000 名・拠点 10 か所の企業において、部署異動時に自動更新される動的グループルールと、各拠点の情シス担当者に自拠点ユーザーのみパスワードリセット権限を委任する AU 設計案を作成する。
+- 同一リージョン内およびグローバルVNetピアリングの構成手順と制約（アドレス空間の重複不可、推移的ルーティングの非サポート）を学ぶ。
+- ゲートウェイ通過（Gateway Transit）とリモートゲートウェイの使用設定を理解する。
+- 思考タスク: ハブ＆スポーク構成において、スポーク間の通信を直接ピアリングではなくハブ経由にする理由と、必要なルーティング設定を整理する。
 </day>
+
 <day n="3">
-テーマ: Microsoft Entra ロールベースアクセス制御（RBAC）とカスタムロール
+テーマ: Azure DNSとパブリック名前解決
 内容:
-- Microsoft Entra 組み込みロールの体系（グローバル管理者、特権ロール管理者、認証管理者、ユーザー管理者など）と最小権限の原則。
-- カスタムディレクトリロールの作成手順、ロール割り当て可能グループ（Role-assignable groups）の制約とセキュリティ上の意義。
-- Entra ディレクトリロールと Azure リソース RBAC（Owner / Contributor / Reader）のスコープおよび権限分離を明確化する。
-- 思考タスク: 「グローバル管理者」の常時割り当てをゼロに近づけるため、ヘルプデスク・アプリ開発者・セキュリティ監査者それぞれに割り当てるべき最小権限の Entra 組み込みロール／カスタムロールの組み合わせ表を作成する。
+- Azure DNSのパブリックDNSゾーンの作成、レコード管理、委任の仕組みを学ぶ。
+- Azure DNSのエイリアスレコード（IPアドレス変更への自動追従）とSLA・制限事項を確認する。
+- 思考タスク: Entra IDのカスタムドメイン検証や外部公開Webアプリの名前解決において、Azure DNSを使うメリットと運用上の注意点をまとめる。
 </day>
+
 <day n="4">
-テーマ: デバイス ID の管理とエンドポイント統合（Entra Join / Hybrid Join）
+テーマ: Azure Private DNSとハイブリッド名前解決（DNS Private Resolver）
 内容:
-- デバイス ID の3形態（Microsoft Entra Registered、Microsoft Entra Joined、Microsoft Entra Hybrid Joined）のアーキテクチャとユースケース比較。
-- デバイス設定（最大参加台数、ローカル管理者追加、BitLocker 回復キーの保管、古いデバイスの無効化・削除ライフサイクル）を理解する。
-- Microsoft Intune との連携によるデバイスコンプライアンス状態（準拠／非準拠）の生成メカニズムを把握する。
-- 思考タスク: オンプレミス AD 依存が残る既存 PC 群と、新規調達するクラウドネイティブ PC 群が混在する企業において、Hybrid Join から Entra Join へ段階移行するためのデバイス ID 戦略とリスク評価を整理する。
+- Azure Private DNSゾーンとVNetリンク（自動登録の有無）の仕組みを学ぶ。
+- Azure DNS Private Resolver（受信エンドポイント・送信エンドポイント・転送ルールセット）を用いたオンプレミスとの双方向名前解決を理解する。
+- 思考タスク: 従来のDNSフォワーダーVM（IaaS）とDNS Private Resolver（PaaS）を比較し、可用性・コスト・運用負荷の観点から選定基準を作成する。
 </day>
+
 <day n="5">
-テーマ: 外部 ID と B2B コラボレーション・クロステナントアクセス
+テーマ: ユーザー定義ルート（UDR）とシステムルートの理解
 内容:
-- Microsoft Entra External ID の全体像（B2B ワークフォースコラボレーション vs 顧客向け外部テナント）。
-- B2B コラボレーション（ゲスト招待、引き換えフロー、招待制限、ゲストアクセス制限）と B2B 直接接続（Teams 共有チャネル等）の差異。
-- クロステナントアクセス設定（受信／送信アクセス設定、他テナントからの MFA やデバイス準拠クレームの信頼設定）と外部 ID プロバイダー（Google、SAML/WS-Fed フェデレーション）連携。
-- 思考タスク: 協業先企業のパートナー社員が自社の Teams および SaaS にアクセスする要件に対し、自社での二重 MFA 登録を回避しつつパートナー側テナントの MFA 結果を信頼するためのクロステナントアクセス設定設計を行う。
+- Azureのデフォルトシステムルートと、カスタムルートテーブル（UDR）によるネクストホップ（Virtual Appliance、VNet、Internet、None）の制御を学ぶ。
+- ルートの優先順位（最長プレフィックス一致、UDR > BGP > システムルート）を確認する。
+- 思考タスク: NVA（Network Virtual Appliance）へトラフィックを強制転送（Force Tunneling）する際、非対称ルーティングを防ぐためにどのサブネットにどのUDRを割り当てるべきか図解する。
 </day>
+
 <day n="6">
-テーマ: ハイブリッド ID と同期アーキテクチャ（Entra Connect / Cloud Sync）
+テーマ: BGPとAzure Route Server
 内容:
-- オンプレミス Active Directory と Entra ID の統合方式：Microsoft Entra Connect Sync と軽量エージェント型の Microsoft Entra Cloud Sync の機能比較と選択基準。
-- ハイブリッド認証方式の比較：パスワードハッシュ同期（PHS）、パススルー認証（PTA）、フェデレーション（AD FS / サードパーティ IdP）の可用性・セキュリティ・移行方針。
-- シームレスシングルサインオン（Seamless SSO）、パスワードライトバック、同期エラー（重複属性やソフトマッチ／ハードマッチ）のトラブルシューティング基礎。
-- 思考タスク: 複数フォレストを持つグループ企業が段階的に AD FS を廃止したい場合、PHS＋Seamless SSO と Cloud Sync のどちら（あるいは併用）を採用すべきか、可用性・認証レジリエンス・運用負荷の観点から比較判断する。
+- Azure環境におけるBGPの役割（VPN/ExpressRouteでの動的経路交換）とASNの制限を学ぶ。
+- Azure Route Serverの仕組みと、SD-WAN/NVAとExpressRoute/VPN Gateway間でのBGP経路交換パターンを理解する。
+- 思考タスク: UDRの手動管理からAzure Route Serverによる動的ルーティングへ移行すべき規模・要件の境界線を考察する。
 </day>
+
 <day n="7">
-テーマ: 【実践・思考】ドメイン1総括：グローバル企業のハイブリッド＆マルチテナント ID 統合設計
+テーマ: コアネットワークの総合演習（VNet・DNS・ルーティング）
 内容:
-- ドメイン1（ユーザー・グループ・ロール・デバイス・外部 ID・ハイブリッド ID）の全要素を横断して復習する。
-- 模擬ケーススタディ：M&A により買収した子会社のオンプレミス AD 環境を親会社の Entra ID テナントへ統合するプロジェクト。
-- 思考タスク: 買収直後の「暫定 B2B コラボレーション＋クロステナント設定による即時協業フェーズ」と、中期の「Entra Cloud Sync によるマルチフォレスト統合・動的グループ・AU 分離フェーズ」の2段階設計書を骨子として作成する。
+- ハブ＆スポーク型のVNet、Private DNS、UDRを組み合わせた基本構成を設計する。
+- VNetフローログや有効なルート（Effective Routes）の確認手順を復習する。
+- 思考タスク: 領域1（25〜30%）の頻出トラブル（ピアリング接続不可、名前解決失敗、UDRによる通信断）の原因切り分けフローチャートを作成する。
 </day>
+
 <day n="8">
-テーマ: 認証方式の近代化とパスワード保護・一時アクセスパス（TAP）
+テーマ: ハイブリッド接続アーキテクチャの選定（VPN vs ExpressRoute）
 内容:
-- 認証方法ポリシー（Authentication Methods Policy）への一元移行とレガシー MFA/SSPR ポリシーからの統合。
-- Microsoft Entra パスワード保護（スマートロックアウトの閾値・期間設計、グローバル／カスタム禁止パスワードリスト、オンプレミス AD 用エージェント）。
-- 一時アクセスパス（TAP: Temporary Access Pass）のユースケース（新規入社者のパスワードレス初期登録、MFA デバイス紛失時の復旧）と設定要件。
-- 思考タスク: パスワードスプレー攻撃への耐性を高めつつ正規ユーザーのロックアウト誤検知を防ぐため、スマートロックアウトとカスタム禁止パスワードリストの運用基準を策定する。
+- Site-to-Site（S2S）VPN、Point-to-Site（P2S）VPN、ExpressRouteの帯域幅・遅延・暗号化・コストの違いを比較する。
+- 要件に応じたハイブリッド接続方式の選定パターンを学ぶ。
+- 思考タスク: 金融系ワークロードで「専用線並みの低遅延」と「IPsecによる暗号化」の両方が求められた場合、どのような構成（ExpressRoute上のVPNなど）が最適か検討する。
 </day>
+
 <day n="9">
-テーマ: セルフサービスパスワードリセット（SSPR）とパスワードレス認証
+テーマ: Azure VPN Gateway（S2S・Active-Active構成）
 内容:
-- SSPR の構成要素（対象グループ、認証方法の数と種類、通知設定、ハイブリッド環境でのパスワードライトバック）。
-- パスワードレス認証の実装：Microsoft Authenticator（番号一致、アプリ名・地理的位置コンテキスト表示）、FIDO2 セキュリティキー（パスキー）、Windows Hello for Business。
-- 証明書ベース認証（CBA: Certificate-Based Authentication）の仕組みとスマートカード／高保証環境での活用。
-- 思考タスク: コールセンターのパスワード初期化問い合わせを 80% 削減しつつアカウント乗っ取りを防ぐため、SSPR 登録フローと Authenticator パスワードレス／TAP を組み合わせたユーザーオンボーディング手順を設計する。
+- VPN GatewayのSKU（VpnGw1〜5、AZ対応）とGatewaySubnetの要件を学ぶ。
+- Active-Standby構成とActive-Active構成の違い、BGP有効化、ローカルネットワークゲートウェイの設定を理解する。
+- 思考タスク: オンプレミス側のVPN装置が1台のみの場合と2台冗長の場合で、Azure側のActive-Active構成とBGPピアリングがどう変わるか整理する。
 </day>
+
 <day n="10">
-テーマ: 多要素認証（MFA）の展開戦略と認証強度（Authentication Strengths）
+テーマ: Point-to-Site（P2S）VPNとEntra ID認証の統合
 内容:
-- 登録キャンペーン（Registration Campaign）と組み合わせ登録（Combined Registration）による段階的な MFA 展開。
-- 認証強度（Authentication Strengths）：組み込み強度（MFA、パスワードレス MFA、フィッシング耐性 MFA）とカスタム認証強度の設計。
-- レガシー認証プロトコル（POP/IMAP/SMTP AUTH、基本認証）のリスクとブロック方針、セキュリティの既定値（Security Defaults）と条件付きアクセスの切り替え判断。
-- 思考タスク: 「一般 SaaS 利用時は Authenticator プッシュ通知を許容するが、特権管理画面と財務システムへはフィッシング耐性 MFA（FIDO2 または CBA）のみを許可する」認証強度ポリシーを設計する。
+- P2S VPNのプロトコル（OpenVPN、IKEv2、SSTP）と認証方式（証明書、RADIUS、Microsoft Entra ID）を学ぶ。
+- SC-300の知識を活かし、Entra ID認証＋条件付きアクセスを用いたP2S VPNのアクセス制御を理解する。
+- 思考タスク: 従業員のリモートワーク環境において、P2S VPNの認証にEntra IDを採用した場合のセキュリティ上のメリット（MFA、デバイス準拠チェック等）を整理する。
 </day>
+
 <day n="11">
-テーマ: 条件付きアクセス（Conditional Access）の基礎とゼロトラスト設計
+テーマ: Azure ExpressRouteの基礎とルーティング
 内容:
-- 条件付きアクセスの評価エンジン：「信号（ユーザー/グループ、アプリ、場所、デバイス、リスク）→ 決定（許可/MFA 要求/ブロック）→ 適用」の論理構造。
-- 割り当て（Assignments）のベストプラクティス：除外設計の最小化、すべてのクラウドアプリ vs 個別アプリ、ターゲットリソースとユーザーアクション（セキュリティ情報登録など）。
-- アクセス制御（Grant）の複数条件（すべて要求 vs いずれか1つ要求）の挙動を正確に理解する。
-- 思考タスク: ゼロトラスト原則に基づき、全社に展開すべき「ベースライン条件付きアクセスポリシー群（レガシー認証ブロック、全ユーザー MFA、管理者フィッシング耐性 MFA、セキュリティ情報登録保護）」の一覧表を設計する。
+- ExpressRoute回線のプロビジョニングフロー（サービスプロバイダー、ピアリングロケーション、SKU：Local/Standard/Premium）を学ぶ。
+- AzureプライベートピアリングとMicrosoftピアリングの用途の違いを理解する。
+- 思考タスク: ExpressRouteのMicrosoftピアリングを使うケースと、パブリックインターネット経由でMicrosoft 365等へアクセスするケースの違いを明確にする。
 </day>
+
 <day n="12">
-テーマ: 条件付きアクセスの高度制御・セッション管理と継続的アクセス評価（CAE）
+テーマ: ExpressRouteの高度な機能（Global Reach・FastPath・Direct）
 内容:
-- セッション制御（Session Controls）：サインイン頻度（Sign-in frequency）、永続的ブラウザセッション、アプリ強制制限、条件付きアクセスアプリ制御（Defender for Cloud Apps 連携）。
-- 継続的アクセス評価（CAE: Continuous Access Evaluation）：従来のトークン有効期限（1時間）を待たず、アカウント無効化・パスワード変更・リスク上昇・IP 変更をほぼリアルタイムに検知してトークンを失効させる仕組み。
-- 認証コンテキスト（Authentication Context）を用いたアプリ内の機密操作単位でのステップアップ認証。
-- 思考タスク: 「退職処理や端末紛失が起きた際に、既存のアクセストークンによる不正アクセスを数分以内に遮断したい」という要件に対し、CAE とセッション制御・トークン失効を組み合わせた設計と前提条件（対応クライアント・アプリ）を整理する。
+- ExpressRoute Global Reach（オンプレミス拠点間のMicrosoftバックボーン経由接続）の仕組みを学ぶ。
+- ExpressRoute FastPath（ゲートウェイをバイパスしてVMへ直接通信）とExpressRoute Direct（10Gbps/100Gbps直接接続）の要件・制限を確認する。
+- 思考タスク: FastPathを有効化してもバイパスされないトラフィック（UDRやVNetピアリング等）の制約を確認し、適用可能なシナリオを判断する。
 </day>
+
 <day n="13">
-テーマ: 条件付きアクセスのテスト・運用・Break-glass アカウント保護
+テーマ: Azure Virtual WANアーキテクチャ
 内容:
-- レポート専用モード（Report-only mode）と条件付きアクセス分析ブックを用いた影響事前評価。
-- What If ツールによる特定ユーザー・IP・デバイス・アプリ条件でのポリシー適用シミュレーション。
-- サインインログ（対話型・非対話型・サービスプリンシパル）の「条件付きアクセス」タブを使った原因特定と、緊急アクセス用 Break-glass アカウントの設計・監視要件（FIDO2 保管、全ポリシー除外、アラート設定）。
-- 思考タスク: 新しい条件付きアクセスポリシーの本番適用時に全社ロックアウトを起こさないための「テスト→レポート専用→段階的パイロット→本番展開」ロールアウト手順書と Break-glass 監視設計を作成する。
+- Virtual WAN（Basic/Standard）の概念、Virtual Hub、ハブ間接続（Any-to-Anyトランジット）を学ぶ。
+- Virtual HubへのS2S/P2S VPN、ExpressRoute、NVAの統合とルーティングインテント（Routing Intent）を理解する。
+- 思考タスク: 従来のハブ＆スポーク（VNetピアリング＋UDR）とAzure Virtual WANのどちらを採用すべきか、拠点数・運用体制の観点から比較表を作成する。
 </day>
+
 <day n="14">
-テーマ: Microsoft Entra ID Protection とリスクベース認証
+テーマ: Azure Load Balancer（L4）の設計と実装
 内容:
-- リスク検出の種類と仕組み：ユーザーリスク（漏洩資格情報など永続的リスク）とサインインリスク（匿名 IP、不可能な移動、パスワードスプレー、悪意のある IP などセッションリスク）。
-- リスクポリシー（ユーザーリスクポリシー／サインインリスクポリシー）の閾値（高・中以上・低以上）と自動修復アクション（安全なパスワード変更の強制、MFA 要求、ブロック）。
-- 条件付きアクセス側でリスク条件を統合管理するベストプラクティスと、リスク調査・誤検知（リスクの破棄／侵害の確認）ワークフロー。
-- 思考タスク: 既存の「リスクベース認証」の知見を活かし、誤検知による業務阻害を抑えつつアカウント乗っ取りを防ぐ「サインインリスク（中以上）で MFA＋ユーザーリスク（高）でパスワード変更要求」の運用ルールを定義する。
+- Azure Load BalancerのSKU（Basic/Standard）とパブリック/内部（Internal）の違いを学ぶ（AWS NLBとの対比）。
+- バックエンドプール、正常性プローブ、負荷分散規則、アウトバウンド規則（SNATポート枯渇対策）を理解する。
+- 思考タスク: Standard Load Balancerの内部構成において、バックエンドVMがインターネットへアウトバウンド通信できなくなる理由と解決策（NAT Gateway等）を説明する。
 </day>
+
 <day n="15">
-テーマ: デバイスベースアクセス、ネームドロケーション、トークン保護
+テーマ: Azure Traffic Manager（DNSベースのグローバル負荷分散）
 内容:
-- 条件付きアクセスにおける「準拠デバイスを要求」「Hybrid Entra Joined デバイスを要求」の選択基準とプラットフォーム別（Windows/macOS/iOS/Android）の挙動。
-- ネームドロケーション（IP 範囲、MFA 信頼済み IP、GPS/国ベースの場所）の設計と、クラウド時代の過度な IP 依存を避ける考え方。
-- トークン盗難（AiTM フィッシング等）に対抗するトークン保護（Token Protection / バインドされたトークン）とフィルタによるデバイス属性指定。
-- 思考タスク: フルリモートワーク環境において「VPN 接続元 IP 信頼」に依存したアクセス制御から、「準拠デバイス＋フィッシング耐性 MFA＋トークン保護」のアイデンティティ中心境界へ移行する設計比較表を作成する。
+- Traffic Managerのルーティング方法（Priority、Weighted、Performance、Geographic、Multivalue、Subnet）を学ぶ（AWS Route 53との対比）。
+- エンドポイント監視とフェイルオーバーの仕組み、TTLの影響を理解する。
+- 思考タスク: 日本と欧州にデプロイされたWebアプリに対し、ユーザーを最寄りのリージョンへ誘導しつつ、障害時は自動フェイルオーバーさせる構成を設計する。
 </day>
+
 <day n="16">
-テーマ: 【実践・思考】ドメイン2総括：ゼロトラスト認証・条件付きアクセス設計演習
+テーマ: Azure Application Gateway（L7）とWAFの実装
 内容:
-- ドメイン2（認証方式、SSPR/TAP、MFA・認証強度、条件付きアクセス、CAE、ID Protection、デバイス統合）を総復習する。
-- 模擬ケーススタディ：BYOD のモバイルアクセスを許可しつつ、社外からの管理操作と機密データダウンロードを厳格に制限したいグローバル企業。
-- 思考タスク: 対象企業向けに「社員（管理端末／BYOD）」「特権管理者」「外部ゲスト」の3ペルソナ別に、認証強度・条件付きアクセス・ID Protection・セッション制御をマトリクス形式で設計する。
+- Application Gateway（v2 SKU、自動スケーリング、ゾーン冗長）のアーキテクチャを学ぶ（AWS ALBとの対比）。
+- リスナー（マルチサイト、TLS終端）、バックエンド設定、パスベースルーティング、URLリライトを理解する。
+- 思考タスク: Application GatewayのWAFポリシーにおいて、誤検知（False Positive）が発生した際のチューニング手順（除外ルール、カスタムルール）を整理する。
 </day>
+
 <day n="17">
-テーマ: アプリケーション登録とエンタープライズアプリケーションの理解
+テーマ: Azure Front Door（グローバルL7・CDN・WAF）
 内容:
-- 「アプリの登録（Application Object）」と「エンタープライズアプリケーション（Service Principal）」の1対多関係とテナント境界を明確に理解する。
-- シングルテナントアプリとマルチテナントアプリの認証フロー・同意モデルの違い。
-- アプリケーションの所有権管理、ユーザー割り当ての要否（Assignment required）、セルフサービスアプリアクセスの制御。
-- 思考タスク: AWS の「IAM ロール定義と信頼ポリシー」の概念と比較しながら、Entra ID における「アプリオブジェクト（設計図）」と「サービスプリンシパル（テナント内の実体・権限インスタンス）」の役割を図解レベルで言語化する。
+- Azure Front Door（Standard/Premium）の機能（Anycastによる高速化、キャッシュ、TLS終端、WAF、Private Linkオリジン統合）を学ぶ。
+- Application GatewayとAzure Front Doorの併用パターン（Front Door → App Gateway → バックエンド）を理解する。
+- 思考タスク: Traffic Manager + Application Gateway構成と、Azure Front Door単独構成のフェイルオーバー速度・セキュリティ・コストの違いを比較する。
 </day>
+
 <day n="18">
-テーマ: エンタープライズアプリの SSO 設計（SAML / OIDC）と SCIM プロビジョニング
+テーマ: アプリケーション配信サービスの選定演習
 内容:
-- エンタープライズアプリのシングルサインオン方式比較：SAML 2.0（クレーム・署名証明書・ロールマッピング）、OpenID Connect / OAuth 2.0、パスワードベース SSO、リンク SSO。
-- ギャラリーアプリとカスタム（非ギャラリー）アプリの統合手順およびトークン署名証明書の有効期限管理・通知。
-- SCIM 2.0 を用いた SaaS への自動ユーザープロビジョニング／デプロビジョニングと属性マッピング設計。
-- 思考タスク: 社内開発 Web アプリ（OIDC 対応）と外部 SaaS（SAML＋SCIM 対応）を Entra ID に統合する際の、認証プロトコル選定・クレーム設計・退職時自動削除（デプロビジョニング）の要件定義書を作成する。
+- 要件（L4 vs L7、リージョン内 vs グローバル、WAF要否、プライベートオリジン）に応じた負荷分散サービスの選定フローを復習する。
+- TLS終端とエンドツーエンドTLSの設計パターンを確認する。
+- 思考タスク: 「社内向けHTTPSアプリ」「グローバル公開ECサイト」「非HTTPのTCP独自プロトコル」の3ケースについて、最適なAzure配信サービス構成をそれぞれ決定する。
 </day>
+
 <day n="19">
-テーマ: Microsoft Entra アプリケーションプロキシによるオンプレミス公開
+テーマ: サービスエンドポイント（Service Endpoints）の設計と実装
 内容:
-- アプリケーションプロキシ（Application Proxy）のアーキテクチャ：プライベートネットワークコネクタによるアウトバウンド接続のみでオンプレミス Web アプリを安全に公開する仕組み。
-- 事前認証（Microsoft Entra ID 事前認証 vs パススルー）の比較と、条件付きアクセス・ID Protection の適用。
-- オンプレミスアプリへの SSO 方式：Kerberos 制約付き委任（KCD）、ヘッダーベース認証、パスワードベース、内部/外部 URL とカスタムドメイン・TLS 証明書設計。
-- 思考タスク: 社内 VPN 経由でのみ公開していたオンプレミス業務ポータル（統合 Windows 認証利用）を VPN レス化するため、コネクタ冗長構成・事前認証・KCD を組み合わせた移行設計案を作成する。
+- VNetサービスエンドポイントの仕組み（パブリックIPのままAzureバックボーン経由で最適化ルーティング）を学ぶ。
+- サービスエンドポイントポリシーによるデータ持ち出し（Data Exfiltration）防止の仕組みを理解する。
+- 思考タスク: サービスエンドポイントを有効化したサブネットからAzure Storageへアクセスする際、オンプレミスからのアクセスも許可したい場合に生じる制約を整理する。
 </day>
+
 <day n="20">
-テーマ: API アクセス許可と同意（Consent）ガバナンス
+テーマ: Private Endpointの設計とDNS統合
 内容:
-- API アクセス許可の2分類：委任されたアクセス許可（Delegated permissions：ユーザーコンテキスト＋アプリ）とアプリケーションアクセス許可（Application permissions：バックグラウンド／アプリ単独）。
-- Microsoft Graph API の最小権限スコープ設計とカスタムロール／アプリロールの活用。
-- 同意フレームワークの統制：ユーザー同意の無効化または「検証済み発行元の低リスク権限のみ許可」、管理者同意ワークフロー（承認者指定・有効期限）、不審なアプリ同意（Illicit Consent Grant）の監査。
-- 思考タスク: 一般ユーザーが悪意あるサードパーティ OAuth アプリに組織のメールや SharePoint 読み取り権限を誤って同意してしまうリスクを防ぐため、同意ポリシー設定と管理者同意レビュー手順を策定する。
+- Private Endpointの仕組み（VNet内のプライベートIPをPaaSリソースに割り当て）を学ぶ（AWS PrivateLink / Interface VPC Endpointとの対比）。
+- Private DNSゾーン（例：`privatelink.blob.core.windows.net`）との統合、およびオンプレミスからの名前解決フローを理解する。
+- 思考タスク: サービスエンドポイントとPrivate Endpointの違いを「IPアドレス」「オンプレミスからの到達性」「NSGの適用可否」「コスト」の4軸で比較する。
 </day>
+
 <day n="21">
-テーマ: マネージド ID・サービスプリンシパル・ワークロード ID フェデレーション
+テーマ: Azure Private Linkサービスの公開
 内容:
-- サービスプリンシパルの資格情報管理（クライアントシークレット vs 証明書）とローテーションの課題。
-- Azure マネージド ID（システム割り当て vs ユーザー割り当て）の仕組みと、AWS IAM インスタンスプロファイル／IRSA との比較。
-- ワークロード ID フェデレーション（Workload Identity Federation）：OIDC トークン交換により、GitHub Actions や AWS ワークロード・Kubernetes から静的シークレットなしで Entra ID / Azure リソースへアクセスする構成。
-- 思考タスク: GitHub Actions から Azure 環境へデプロイするパイプラインにおいて、従来のサービスプリンシパル＋長期シークレット方式から OIDC ワークロード ID フェデレーションへ移行する手順と、対象（Subject）クレームによるブランチ／環境制限の設計をまとめる。
+- Private Linkサービス（プロバイダー側）を作成し、Standard Load Balancer背後の自社サービスを別VNet・別テナントへプライベート公開する手順を学ぶ。
+- エイリアスと承認フロー（自動/手動承認）、NAT IPの役割を理解する。
+- 思考タスク: IPアドレス空間が重複している2つのVNet間でサービスを連携させる際、VNetピアリングではなくPrivate Linkサービスを使うべき理由を説明する。
 </day>
+
 <day n="22">
-テーマ: 【実践・思考】ドメイン3総括：SaaS・オンプレミス・CI/CD を横断するワークロード ID セキュリティ設計
+テーマ: プライベートアクセスの総合演習
 内容:
-- ドメイン3（アプリ登録 vs エンタープライズアプリ、SSO/SCIM、アプリプロキシ、同意ガバナンス、マネージド ID・フェデレーション）を総復習する。
-- Workload ID に対する条件付きアクセス（Workload Identities Premium）や ID Protection（リスクのあるワークロード ID 検知）の概念を整理する。
-- 思考タスク: クラウド SaaS、オンプレミス Web アプリ、外部 CI/CD パイプラインの3つを含む企業システム群に対し、認証統合・シークレットレス化・OAuth 同意統制・不審サービスプリンシパル検知を網羅したワークロード ID ガバナンス方針書を作成する。
+- ハブ＆スポーク環境におけるPrivate Endpointの集約DNS設計（ハブVNetにPrivate DNSゾーンをリンク）を復習する。
+- プライベートアクセス環境でのネットワークポリシー（NSG/UDRのPrivate Endpointへの適用設定）を確認する。
+- 思考タスク: オンプレミスPCからPrivate Endpoint経由でAzure SQL Databaseに接続できない場合の確認ポイント（DNS解決、ファイアウォール、ルーティング）を列挙する。
 </day>
+
 <day n="23">
-テーマ: 特権 ID 管理（Microsoft Entra PIM）の設計と運用
+テーマ: NSG（ネットワークセキュリティグループ）とASGの設計
 内容:
-- Microsoft Entra Privileged Identity Management（PIM）のコア概念：永続的（Active）割り当ての排除と対象（Eligible）割り当てによる JIT（Just-In-Time）特権昇格。
-- PIM の対象範囲（Microsoft Entra ロール、Azure リソースロール、PIM for Groups）とアクティブ化設定（最大期間、MFA 要求、承認者、チケット番号・正当性理由、通知）。
-- 既存の「特権アクセス管理・職務分掌」ガバナンスを PIM の承認ワークフローとアラート（不審なロール割り当て検知）へマッピングする。
-- 思考タスク: 「グローバル管理者」「セキュリティ管理者」「Azure サブスクリプション共同作成者」それぞれの特権レベルに応じた PIM ポリシー（有効期間、承認要否、認証コンテキスト／MFA 要件）の設計表を作成する。
+- NSGのステートフルな動作、5タプルルール、優先度、デフォルトルールを学ぶ（AWS Security GroupとNetwork ACLとの対比）。
+- ASG（アプリケーションセキュリティグループ）を用いたマイクロセグメンテーションと、サービスタグの活用を理解する。
+- 思考タスク: サブネットレベルとNICレベルの両方にNSGを割り当てた場合のトラフィック評価順序（インバウンド/アウトバウンド）を図解し、二重管理を避けるベストプラクティスをまとめる。
 </day>
+
 <day n="24">
-テーマ: アクセスレビュー（Access Reviews）の自動化と棚卸し
+テーマ: Azure Firewallの設計と実装
 内容:
-- アクセスレビューの対象範囲：セキュリティグループ／M365 グループ、エンタープライズアプリ割り当て、PIM 対象ロール、ゲストユーザーを含む全ディレクトリ。
-- レビュー作成の設計要素：スケジュール（1回限り／定期）、レビュー担当者（グループ所有者、マネージャー、自己レビュー、特定ユーザー）、決定ヘルパー（30日間サインインなし等の推奨事項）。
-- レビュー未応答時の自動適用アクション（アクセス削除／維持／推奨事項を適用）による監査対応と棚卸し形骸化の防止。
-- 思考タスク: 四半期ごとに「機密プロジェクトグループ」と「すべての B2B ゲストユーザー」のアクセス権を棚卸しし、未利用アカウントや無回答分を自動的に剥奪するためのアクセスレビュー運用設計を策定する。
+- Azure FirewallのSKU（Basic/Standard/Premium）と機能差（TLSインスペクション、IDPS、URLフィルタリング、Webカテゴリ）を学ぶ。
+- Firewall Policyのルールコレクション（DNAT、ネットワーク、アプリケーション）の評価順序を理解する。
+- 思考タスク: インターネット向けのアウトバウンド通信をすべてAzure Firewall経由に強制する場合のUDR設定と、Azure基盤通信（Windows UpdateやEntra ID等）への影響を整理する。
 </day>
+
 <day n="25">
-テーマ: エンタイトルメント管理（Entitlement Management）とアクセスパッケージ
+テーマ: Azure Firewall ManagerとSecured Virtual Hub
 内容:
-- エンタイトルメント管理の全体構造：カタログ（リソースのコンテナ）、アクセスパッケージ（グループ・アプリ・SharePoint サイトの束）、ポリシー（要求者・承認フロー・有効期限・拡張・自動アクセスレビュー）。
-- 利用条件（Terms of Use: TOU）の強制と条件付きアクセス連動。
-- 接続された組織（Connected Organizations）による外部パートナー組織の自己申請・ライフサイクル管理と、非互換パッケージ（職務分掌 SoD）の競合設定。
-- 思考タスク: 新規参画の外部委託開発者向けに、申請・プロジェクト責任者承認・NDA 利用条件同意・90日自動失効・職務分掌（本番管理者と申請承認者の排他）を備えたアクセスパッケージ設計書を作成する。
+- Azure Firewall Managerを用いた複数リージョン・複数VNetのFirewallポリシー一元管理（階層型ポリシー）を学ぶ。
+- Virtual WANハブをSecured Virtual Hub化する構成とセキュリティパートナープロバイダー連携を理解する。
+- 思考タスク: 親ポリシー（全社共通のセキュリティルール）と子ポリシー（各アプリチーム独自のルール）を設計する際、ルールの競合や上書きを防ぐ運用ルールを策定する。
 </day>
+
 <day n="26">
-テーマ: ライフサイクルワークフロー（Lifecycle Workflows）と JML 自動化
+テーマ: Azure BastionとDDoS Protection
 内容:
-- Joiner-Mover-Leaver（JML）プロセスと HR ドリブンプロビジョニング（Workday / SuccessFactors / API 駆動のインバウンドプロビジョニング）の全体像。
-- ライフサイクルワークフローの構成：カテゴリ（Joiner / Mover / Leaver）、実行条件（employeeHireDate / employeeLeaveDateTime 等の属性トリガーやオンデマンド）、組み込みタスク（TAP 生成、ウェルカムメール、グループ／チーム追加削除、アカウント無効化・削除、セッション失効）。
-- カスタム拡張（Azure Logic Apps 連携）による外部システム通知やカスタム処理の組み込み。
-- 思考タスク: 「入社7日前の準備（アカウント有効化・初期グループ付与・TAP 発行）」「部署異動時の権限リセット」「退職日当日の即時トークン失効・アクセス剥奪・30日後削除」を自動化する3つのライフサイクルワークフローを設計する。
+- Azure Bastion（Developer/Basic/Standard/Premium）の仕組みと、パブリックIPなしでのVMへのRDP/SSH接続を学ぶ。
+- Azure DDoS Protection（IP保護 vs ネットワーク保護）の適用対象とメリットを確認する。
+- 思考タスク: SC-300の知識を活かし、Entra IDのRBACとJust-In-Time (JIT) VMアクセス、Azure Bastionを組み合わせた特権管理の多層防御を設計する。
 </day>
+
 <day n="27">
-テーマ: ID の監視・監査ログ・Microsoft Sentinel 連携と KQL 分析
+テーマ: ネットワーク監視とトラブルシューティング（Network Watcher）
 内容:
-- Entra ID の主要ログの種類と保持期間：サインインログ（対話型・非対話型・サービスプリンシパル・マネージド ID）、監査ログ、プロビジョニングログ、リスク検出ログ。
-- 診断設定（Diagnostic Settings）を用いた Azure Monitor / Log Analytics ワークスペースへの長期保管と Microsoft Sentinel / 既存 SIEM への連携。
-- Kusto Query Language（KQL）を用いた典型的な調査クエリ（SigninLogs での失敗急増・レガシー認証・条件付きアクセス失敗、AuditLogs での特権ロール変更やアプリ同意検知）。
-- 思考タスク: 「グローバル管理者への昇格成功後、新規アプリケーション登録とクライアントシークレット追加が行われた」一連の異常アクティビティを検知・追跡するための監視設計と KQL 調査観点をまとめる。
+- Azure Network Watcherの機能（IPフロー検証、ネクストホップ、接続のトラブルシューティング、パケットキャプチャ、接続モニター）を学ぶ。
+- NSGフローログ（v2）とTraffic Analyticsを用いたトラフィック可視化・異常検知を理解する。
+- 思考タスク: 「特定のVMから外部APIへの通信がタイムアウトする」という障害に対し、Network Watcherのどの機能をどの順番で使って原因を特定するか手順書を作成する。
 </day>
+
 <day n="28">
-テーマ: 【実践・思考】ドメイン4総括：エンタープライズ ID ガバナンス統合設計
+テーマ: 横断演習① ハブ＆スポーク＋ゼロトラストネットワーク設計
 内容:
-- ドメイン4（PIM、アクセスレビュー、エンタイトルメント管理、ライフサイクルワークフロー、監査・監視）の全要素を統合復習する。
-- JML（入退社・異動）→ エンタイトルメント管理（業務アクセス）→ PIM（特権 JIT）→ アクセスレビュー（定期棚卸し）→ Sentinel 監視という End-to-End の ID ガバナンスチェーンを整理する。
-- 思考タスク: 既存のガバナンス／監査フレームワーク（例：SOX / ISO 27001 のアクセス統制要件）の各監査項目に対し、Entra ID Governance のどの機能・ログを証跡として紐づけるかの統制マッピング表を作成する。
+- これまで学んだ5領域（VNet/DNS、VPN/ExpressRoute、App Gateway/Front Door、Private Endpoint、Azure Firewall/NSG/Bastion）を統合した本番想定アーキテクチャを設計する。
+- インバウンド（Front Door → App Gateway → Private Endpoint/VM）とアウトバウンド（UDR → Azure Firewall）の通信経路をトレースする。
+- 思考タスク: 設計したアーキテクチャにおいて、単一障害点（SPOF）になり得る箇所と、ゾーン冗長化（Availability Zones）による対策を洗い出す。
 </day>
+
 <day n="29">
-テーマ: 全ドメイン横断演習：ID 脅威対策とマルチクラウド・ゼロトラスト統合
+テーマ: 弱点補強と試験対策（制約事項・SKU比較の総点検）
 内容:
-- SC-300 全4ドメインの知識を横断し、攻撃シナリオ（パスワードスプレー → MFA 疲労／AiTM → 悪意あるアプリ同意 → 永続化）に対する多層防御（ID Protection + 認証強度 + 条件付きアクセス + 同意制限 + PIM + CAE/Sentinel）を整理する。
-- AWS 環境（AWS IAM Identity Center と Entra ID の SAML/SCIM 連携）を前提としたマルチクラウド統合 ID アーキテクチャの実務上の設計ポイントをまとめる。
-- 思考タスク: 自社が主戦場とする AWS マルチアカウント環境に対し、Entra ID を統合 IdP として配置した場合の「認証（条件付きアクセス・フィッシング耐性 MFA）」「プロビジョニング（SCIM・エンタイトルメント管理）」「特権管理（PIM for Groups 連動）」の統合アーキテクチャ設計メモを作成する。
+- 試験で問われやすい各サービスのSKU別機能差（LB Basic/Standard、App Gateway v2、Firewall Standard/Premium、Front Door Standard/Premium、Bastion各SKU）を総復習する。
+- 落とし穴になりやすい制約（GatewaySubnetの最小サイズ、VNetピアリングの非推移性、Private EndpointのDNS設定など）を確認する。
+- 思考タスク: 自分の知識の中で曖昧なサービスや仕様を3つピックアップし、公式ドキュメントの「制限事項（Limits / Constraints）」セクションを読み込んで整理する。
 </day>
+
 <day n="30">
-テーマ: 総復習・模擬演習：SC-300 全4ドメイン総合アセスメントと試験対策総仕上げ
+テーマ: 総復習・模擬試験演習
 内容:
-- SC-300 公式シラバス全4ドメイン（ユーザー ID 実装管理／認証・アクセス管理／ワークロード ID／ID ガバナンス）の重要論点とライセンス要件（P1 / P2 / Governance）・機能選択の決定木を総点検する。
-- 試験頻出のシナリオ判断問題（例：Security Defaults vs CA、Entra Connect vs Cloud Sync、アクセスレビュー vs エンタイトルメント管理 vs ライフサイクルワークフロー、アプリ登録 vs エンタープライズアプリ、委任 vs アプリケーションアクセス許可）の比較演習を行う。
-- 模擬試験形式での弱点洗い出しと、実務環境への適用ロードマップの策定。
-- 思考タスク: 模擬ケース（「オンプレミス AD 残存、外部パートナー協業あり、クラウド SaaS と AWS 併用、特権アクセス統制と監査証跡の自動化が必要」な中堅〜大手企業）に対し、4ドメインすべての要件を満たす【Entra ID ゼロトラスト＆ID ガバナンス設計書（試験総仕上げ版）】を完成させる。
+- 模擬試験または公式練習問題（Microsoft Learn Practice Assessment）を時間配分を意識して通しで解く。
+- 間違えた問題や迷った問題を5領域のいずれに属するか分類し、該当するDayのメモ・公式ドキュメントを再確認する。
+- 思考タスク: 試験本番に向けて、長文シナリオ問題から「要件（遅延、セキュリティ、コスト、可用性）」を素早く抽出し、消去法で最適解を導く自分なりのチェックリストを完成させる。
 </day>
 </day_plans>

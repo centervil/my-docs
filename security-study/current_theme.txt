@@ -1,1 +1,1 @@
-security-study/SC-300/
+security-study/AZ-700/

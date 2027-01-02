@@ -8,14 +8,14 @@ study_podcast:
   program_name: "30日間で学ぶ資格勉強"
   spotify_show_url: "https://open.spotify.com/show/3433QOS89EV5rgkbeV4HWj"
   program_description: "本ポッドキャストは、自分用の資格勉強を目的として、AIが毎日自動生成する解説を配信しています。"
-  theme_name: "SC-300"
-  theme_path: "security-study/SC-300/"
-  spotify_season: 20
+  theme_name: "AZ-700"
+  theme_path: "security-study/AZ-700/"
+  spotify_season: 21
   progress:
-    material_day: 6
-    note_day: 30
+    material_day: 0
+    note_day: 0
     last_note_id: "n3855aefb75fe"
-    spotify_day: 30
+    spotify_day: 0
   provenance:
     material_day: "実測 (SC-300 Day2 教材生成済み、commit 9310766; Day3 教材生成済み、commit 82b5f87; Day4 教材生成済み、親パイプライン 2026-12-07 00:00 実行; Day5 教材は親の study-create が 429/504 で2回失敗後、手動再実行の3回目で生成成功 run 47887458218; Day6 教材は親パイプライン 2026-12-09 00:00 実行 run 48088113178 で生成成功。PR #42 によりモデル指定が vars.LLM_MODEL (gemini-3.5-flash-lite) に変わってから初の親実行で成功。Day7 教材も同実行で生成済み、current_day=8。Day8・Day9 教材は 2026-12-09 の段階4ブランチ検証で LiteLLM 経由で生成済み、current_day=10。2026-12-10 00:00 の親 study-create は LiteLLM 429（無料枠の日次20回を使い切り）で失敗し Day10 教材は未生成。枠リセット後の 17:05 JST に再実行し Day10 教材を生成成功（run 48501399842）。2026-12-11 00:00 の親 study-create は LiteLLM 経由で Gemini の 503（high demand）により失敗（lite 直指定のためフォールバック先が無く即失敗）。同日 03:00 の日次ルーチンが再実行し Day11 教材を生成成功（run 48610564966）、current_day=12)"
     note_day: "実測 (SC-300 Day8 note 公開済み nd712f1d9ac17。親の study-note は study-create の 503 失敗でスキップされたため、日次ルーチンスレッドが note CLI で作成。タグ #SC300 は CLI 初回で適用成功（3日連続）。タイトル Day08→Day8 はブラウザで手直しし、API で検証済み)"
